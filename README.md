@@ -15,3 +15,6 @@ Map-first Explore tab, World generation tab, Sky controls and Stats dashboard. T
 
 ## Connected transit (1.2)
 Intercity rail edges share a common 3D station node at each city. Metro routes are closed loops. Track meshes and animated trains use the same path data; mesh segments have unique chunk ownership. Intercity shuttles reverse at stations and metro services stop at four points. This is a simplified transit model, without signaling or collision avoidance.
+
+## Navigation and mobile transit (1.5)
+City map with road/rail/metro layers, coordinate search, saved destinations, and up to 40-link road/rail journey planning. Route rides follow shared paths and pause at intermediate cities. Adaptive chunk radius and movement-prioritized loading complement adaptive resolution; battery saver caps radius at 1 and targets 24 FPS. Scheduled intercity services alternate direction, axis and edge parity to reduce station conflicts; metro services remain continuous loops. Route rides are a separate camera simulation, not boarding a scheduled vehicle. Full signaling, junction switches, physical collision detection, underground tunnels, floating origin and terrain mesh LOD remain future work.
