@@ -9,3 +9,6 @@ Factories, warehouses and industrial utility buildings generate near highways. M
 
 ## Simulator prototype (1.0)
 Adds local animated traffic, train and metro meshes, weather particles, auto day/night, camera modes, terrain biomes, civic landmark prototypes, animated factory smoke and wind turbines, and a local estimated electricity/population dashboard. Window/light distance culling, merged ground runs and adaptive pixel ratio reduce rendering work. Traffic uses short local path segments rather than complete journeys; power and economic quantities are illustrative, not a physical network or persistent economy. Airport and port structures are visual placeholders.
+
+## Mobile interface (1.1)
+Map-first Explore tab, World generation tab, Sky controls and Stats dashboard. Touch D-pad, zoom and stop controls, immersive view, safe-area layout, mobile low graphics default and paused rendering on hidden screens. Graphics changes preserve travel location. Android performance still needs device testing.
