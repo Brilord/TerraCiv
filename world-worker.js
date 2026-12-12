@@ -1,0 +1,1 @@
+import {createWorld} from './world-engine.js';let world;self.onmessage=({data})=>{if(data.type==='init'){world=createWorld(data.config);return}if(data.type==='chunk'&&world){const {cx,cz,id}=data;try{self.postMessage({id,...world.chunk(cx,cz)})}catch(error){self.postMessage({id,error:String(error)})}}};
