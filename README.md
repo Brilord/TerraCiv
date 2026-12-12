@@ -3,3 +3,6 @@ React / Vite / Three.js procedural voxel preview. npm install && npm run dev. Ge
 
 ## Streaming world (0.6)
 Travel with WASD, arrow keys, two-finger pan or adjacent city buttons. Deterministic terrain is generated in 32×32 preview chunks by a Web Worker. Render distance controls the active chunk budget (9–81); distant meshes are disposed. JSON export stores seed, settings and position rather than a full map. The export target size does not bound the streaming preview. No native Minecraft save exporter.
+
+## Industry and graphics (0.7)
+Factories, warehouses and industrial utility buildings generate near highways. Most downtown buildings are low-rise; taller towers are rare. Four graphics presets control render radius, pixel ratio, antialiasing, frame target, clouds and window/light geometry. Graphics changes restart the preview. Factory density, tall-building frequency and window density apply when generating a world.
