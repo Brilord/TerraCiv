@@ -12,3 +12,6 @@ Adds local animated traffic, train and metro meshes, weather particles, auto day
 
 ## Mobile interface (1.1)
 Map-first Explore tab, World generation tab, Sky controls and Stats dashboard. Touch D-pad, zoom and stop controls, immersive view, safe-area layout, mobile low graphics default and paused rendering on hidden screens. Graphics changes preserve travel location. Android performance still needs device testing.
+
+## Connected transit (1.2)
+Intercity rail edges share a common 3D station node at each city. Metro routes are closed loops. Track meshes and animated trains use the same path data; mesh segments have unique chunk ownership. Intercity shuttles reverse at stations and metro services stop at four points. This is a simplified transit model, without signaling or collision avoidance.
