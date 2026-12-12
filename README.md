@@ -6,3 +6,6 @@ Travel with WASD, arrow keys, two-finger pan or adjacent city buttons. Determini
 
 ## Industry and graphics (0.7)
 Factories, warehouses and industrial utility buildings generate near highways. Most downtown buildings are low-rise; taller towers are rare. Four graphics presets control render radius, pixel ratio, antialiasing, frame target, clouds and window/light geometry. Graphics changes restart the preview. Factory density, tall-building frequency and window density apply when generating a world.
+
+## Simulator prototype (1.0)
+Adds local animated traffic, train and metro meshes, weather particles, auto day/night, camera modes, terrain biomes, civic landmark prototypes, animated factory smoke and wind turbines, and a local estimated electricity/population dashboard. Window/light distance culling, merged ground runs and adaptive pixel ratio reduce rendering work. Traffic uses short local path segments rather than complete journeys; power and economic quantities are illustrative, not a physical network or persistent economy. Airport and port structures are visual placeholders.
