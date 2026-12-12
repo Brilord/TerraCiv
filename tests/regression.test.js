@@ -1,0 +1,13 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createWorld,CHUNK} from '../src/generation/world-engine.js';
+import {planJourney,serviceAt} from '../src/navigation/route-planner.js';
+import {planChunks} from '../src/streaming/chunk-scheduler.js';
+import {calculatePower} from '../src/simulation/power-system.js';
+const config={seed:'4839206176',weights:[22,25,23,30],blend:60,density:75,enabled:[true,true,true,true],roads:true,river:true,rail:true,metro:true,power:true,trees:true,factories:true};
+test('deterministic terrain including negative chunks',()=>{const w=createWorld(config);const a=w.chunk(-1,-1);assert.equal(a.terrain.length,CHUNK**2);assert.deepEqual(a,w.chunk(-1,-1))});
+test('rail junctions and metro loops close exactly',()=>{const w=createWorld(config);for(let i=-2;i<=2;i++)for(let j=-2;j<=2;j++){const e=w.transitLine(i,j,'E'),s=w.transitLine(i,j,'S'),m=w.transitLine(i,j,'M');assert.deepEqual(e.pts[0],s.pts[0]);assert.deepEqual(e.pts.at(-1),w.transitLine(i+1,j,'S').pts[0]);assert.deepEqual(m.pts[0],m.pts.at(-1))}});
+test('multi-city rail route has continuous endpoints',()=>{const w=createWorld(config),legs=planJourney(w,w.city(-2,1),w.city(2,-1));assert.equal(legs.length,6);for(let i=1;i<legs.length;i++){const a=legs[i-1],b=legs[i];const p=w.pointOnLine(a.line,a.reverse?0:a.line.length),q=w.pointOnLine(b.line,b.reverse?b.line.length:0);assert.ok(Math.hypot(p.x-q.x,p.y-q.y,p.z-q.z)<1e-8)}});
+test('scheduled trains remain within path bounds',()=>{const w=createWorld(config);for(const l of w.nearbyTransit(96,96))for(let t=0;t<480;t+=3){const s=serviceAt(l,t);assert.ok(s.dist>=0&&s.dist<=l.length+1e-8)}});
+test('chunk budget, deduplication and movement priority',()=>{const p=planChunks(0,0,2,1,0,new Map([['0,0',{}]]));assert.equal(p.desired.size,25);assert.equal(p.queue.length,24);assert.equal(p.queue[0].key,'1,0')});
+test('solar output drops at night',()=>{const chunks=[{counts:[100,0,0,0],factories:1,stationTypes:[{type:1}]}];assert.equal(calculatePower(chunks,'day','sunny',true).supply,75);assert.equal(calculatePower(chunks,'night','sunny',true).blackout,true)});
