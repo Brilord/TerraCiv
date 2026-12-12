@@ -4,3 +4,5 @@
 .powerstat{display:flex;justify-content:space-between;gap:8px;font-size:12px;padding:5px 0;border-bottom:1px solid #48504d}.powerstat b{color:#f7cf79}
 
 .installbar{display:flex;align-items:center;justify-content:center;gap:12px;padding:8px 12px;background:#222d26;border-bottom:1px solid #506448;flex-wrap:wrap}.installbar span{font-size:12px;color:#c9d5c6;max-width:600px}.installbar button{font: bold 13px monospace}
+
+.travel{display:flex;flex-wrap:wrap;gap:5px;align-items:center;padding:8px;background:#20272b;font-size:12px}.travel button{padding:7px;text-transform:capitalize;font-size:12px}.travel span:last-child{color:#aab5ae}.viewport{height:clamp(340px,61vh,740px)}
