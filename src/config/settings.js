@@ -1,0 +1,4 @@
+export const names=['City','Suburb','Rural','Wild'],colors=['#62baff','#b3e66b','#f7c55c','#58bd65'],icons=['▥','⌂','❋','▲'],desc=['Skyscrapers • highways','Homes • parks • streets','Towns • farms • barns','Forests • mountains • rivers'];
+export const initial={seed:'4839206176',size:16384,density:75,blend:60,weights:[22,25,23,30],enabled:[true,true,true,true],roads:true,river:true,trees:true,power:true,rail:true,metro:true,factories:true,factoryDensity:65,tallFrequency:35,windowDensity:85};
+export const MOBILE=window.matchMedia('(pointer: coarse)').matches||window.innerWidth<760;
+export const GRAPHICS={1:{pixels:.85,clouds:8,windows:.45,lights:.35,fps:30},2:{pixels:1.15,clouds:16,windows:.75,lights:.65,fps:45},3:{pixels:1.5,clouds:24,windows:1,lights:1,fps:60},4:{pixels:2,clouds:32,windows:1,lights:1,fps:60}};
