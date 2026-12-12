@@ -2,3 +2,5 @@
 .weatherbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:7px 12px;background:#20272b;border-top:1px solid #59615e}.weatherbar label{display:flex;align-items:center;gap:7px;margin:0;font-size:12px}.weatherbar select{width:auto;margin:0;padding:5px;text-transform:capitalize}.weatherbar input{margin:0}.weatherbar .check{margin-left:auto}@media(max-width:620px){.weatherbar{gap:6px;padding:7px}.weatherbar label{font-size:11px}.weatherbar .check{margin-left:0}}
 
 .powerstat{display:flex;justify-content:space-between;gap:8px;font-size:12px;padding:5px 0;border-bottom:1px solid #48504d}.powerstat b{color:#f7cf79}
+
+.installbar{display:flex;align-items:center;justify-content:center;gap:12px;padding:8px 12px;background:#222d26;border-bottom:1px solid #506448;flex-wrap:wrap}.installbar span{font-size:12px;color:#c9d5c6;max-width:600px}.installbar button{font: bold 13px monospace}
